@@ -1,5 +1,7 @@
 import { DataGrid } from "@mui/x-data-grid";
-import { Box } from "@mui/material";
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
+import { Box, IconButton, Chip } from "@mui/material";
 
 function ProductsTable({ productos }) {
 
@@ -13,12 +15,53 @@ function ProductsTable({ productos }) {
             field: "categoria",
             headerName: "Categoría",
             flex: 1,
+
+            renderCell: (params) => (
+
+                <Chip
+                    label={params.value}
+                    color="primary"
+                    variant="outlined"
+                    size="small"
+                />
+
+            )
         },
         {
             field: "precio",
             headerName: "Precio",
             flex: 1,
+
+            valueFormatter: (value) => {
+
+                return `$ ${Number(value).toLocaleString("es-AR")}`;
+
+            }
+
         },
+        {
+            field: "acciones",
+            headerName: "Acciones",
+            flex: 1,
+            sortable: false,
+            filterable: false,
+
+            renderCell: () => (
+                <>
+                    <IconButton color="primary">
+
+                        <EditIcon />
+
+                    </IconButton>
+
+                    <IconButton color="error">
+
+                        <DeleteIcon />
+
+                    </IconButton>
+                </>
+            )
+        }
     ];
 
     return (

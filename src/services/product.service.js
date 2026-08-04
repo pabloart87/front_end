@@ -13,3 +13,25 @@ export async function obtenerProductos() {
 
     return await respuesta.json();
 }
+
+export async function crearProducto(producto) {
+
+    const respuesta = await fetch(`${URL}/create`, {
+
+        method: "POST",
+
+        headers: {
+
+            "Content-Type": "application/json",
+
+            Authorization: `Bearer ${obtenerToken()}`
+
+        },
+
+        body: JSON.stringify(producto)
+
+    });
+
+    return await respuesta.json();
+
+}
