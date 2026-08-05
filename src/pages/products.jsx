@@ -4,6 +4,7 @@ import {obtenerProductos, crearProducto, actualizarProducto, eliminarProducto} f
 import ProductsTable from "../components/ProductsTable";
 import ProductDialog from "../components/ProductDialog";
 import DeleteProductDialog from "../components/DeleteProductDialog";
+import SnackbarMessage from "../components/SnackbarMessage";
 
 function Products() {
 
@@ -12,6 +13,11 @@ function Products() {
     const [productoSeleccionado, setProductoSeleccionado] = useState(null);
     const [openDelete, setOpenDelete] = useState(false);
     const [productoEliminar, setProductoEliminar] = useState(null);
+    const [snackbar, setSnackbar] = useState({
+        open: false,
+        severity: "success",
+        message: ""
+    });
 
     useEffect(() => {
 
@@ -49,11 +55,23 @@ function Products() {
 
             setProductoSeleccionado(null);
 
+            setSnackbar({
+                open: true,
+                severity: "success",
+                message: productoSeleccionado
+                    ? "Producto actualizado correctamente"
+                    : "Producto creado correctamente"
+            });
+
         } catch (error) {
 
             console.error(error);
 
-            alert("Error al guardar el producto");
+            setSnackbar({
+                open: true,
+                severity: "error",
+                message: "Error al guardar el producto"
+            });
 
         }
 
@@ -77,11 +95,21 @@ function Products() {
 
             await cargarProductos();
 
+            setSnackbar({
+                open: true,
+                severity: "success",
+                message: "Producto eliminado correctamente"
+            });
+
         } catch (error) {
 
             console.error(error);
 
-            alert("Error al eliminar el producto");
+            setSnackbar({
+                open: true,
+                severity: "error",
+                message: "Error al eliminar el producto"
+            });
 
         }
 
@@ -165,6 +193,18 @@ function Products() {
                     setProductoEliminar(null);
 
                 }}
+            />
+
+            <SnackbarMessage
+                open={snackbar.open}
+                severity={snackbar.severity}
+                message={snackbar.message}
+                onClose={() =>
+                    setSnackbar({
+                        ...snackbar,
+                        open: false
+                    })
+                }
             />
 
         </div>
