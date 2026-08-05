@@ -1,6 +1,6 @@
 import { Typography, Button, Box } from "@mui/material";
 import { useEffect, useState } from "react";
-import {obtenerProductos, crearProducto} from "../services/product.service";
+import {obtenerProductos, crearProducto, actualizarProducto} from "../services/product.service";
 import ProductsTable from "../components/ProductsTable";
 import ProductDialog from "../components/ProductDialog";
 
@@ -8,6 +8,7 @@ function Products() {
 
     const [productos, setProductos] = useState([]);
     const [open, setOpen] = useState(false);
+    const [productoSeleccionado, setProductoSeleccionado] = useState(null);
 
     useEffect(() => {
 
@@ -29,19 +30,39 @@ function Products() {
 
         try {
 
-            await crearProducto(producto);
+            if (productoSeleccionado) {
+
+                await actualizarProducto(productoSeleccionado.id, producto);
+
+            } else {
+
+                await crearProducto(producto);
+
+            }
 
             await cargarProductos();
 
             setOpen(false);
 
+            setProductoSeleccionado(null);
+
         } catch (error) {
 
             console.error(error);
 
-            alert("Error al crear el producto");
+            alert("Error al guardar el producto");
 
         }
+
+    }
+
+    function editarProducto(producto) {
+
+        console.log(producto);
+
+        setProductoSeleccionado(producto);
+
+        setOpen(true);
 
     }
 
@@ -66,21 +87,26 @@ function Products() {
 
                 <Button
                     variant="contained"
-                    onClick={() => setOpen(true)}
+                    onClick={() => {
+                        setProductoSeleccionado(null);
+                        setOpen(true);
+                    }}
                 >
-
                     Nuevo Producto
-
                 </Button>
 
             </Box>
 
-            <ProductsTable productos={productos} />
+            <ProductsTable
+                productos={productos}
+                onEdit={editarProducto}
+            />
 
             <ProductDialog
                 open={open}
                 onClose={() => setOpen(false)}
                 onSave={guardarProducto}
+                productoEditar={productoSeleccionado}
             />
 
         </div>

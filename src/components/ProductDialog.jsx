@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
     Dialog,
     DialogTitle,
@@ -12,13 +12,33 @@ import {
     MenuItem
 } from "@mui/material";
 
-function ProductDialog({ open, onClose, onSave }) {
+function ProductDialog({ open, onClose, onSave, productoEditar }){
 
     const [producto, setProducto] = useState({
         nombre: "",
         categoria: "",
         precio: ""
     });
+
+    useEffect(() => {
+
+        if (!open) return;
+
+        if (productoEditar) {
+
+            setProducto(productoEditar);
+
+        } else {
+
+            setProducto({
+                nombre: "",
+                categoria: "",
+                precio: ""
+            });
+
+        }
+
+    }, [productoEditar, open]); 
 
     function handleChange(event) {
 
@@ -47,7 +67,7 @@ function ProductDialog({ open, onClose, onSave }) {
 
             <DialogTitle>
 
-                Nuevo Producto
+                {productoEditar ? "Editar Producto" : "Nuevo Producto"}
 
             </DialogTitle>
 

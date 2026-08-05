@@ -3,7 +3,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { Box, IconButton, Chip } from "@mui/material";
 
-function ProductsTable({ productos }) {
+function ProductsTable({ productos, onEdit }) {
 
     const columns = [
         {
@@ -46,12 +46,13 @@ function ProductsTable({ productos }) {
             sortable: false,
             filterable: false,
 
-            renderCell: () => (
+            renderCell: (params) => (
                 <>
-                    <IconButton color="primary">
-
+                    <IconButton
+                        color="primary"
+                        onClick={() => onEdit(params.row)}
+                    >
                         <EditIcon />
-
                     </IconButton>
 
                     <IconButton color="error">
