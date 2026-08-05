@@ -1,6 +1,6 @@
 import { Typography, Button, Box } from "@mui/material";
 import { useEffect, useState } from "react";
-import { obtenerProductos } from "../services/product.service";
+import {obtenerProductos, crearProducto} from "../services/product.service";
 import ProductsTable from "../components/ProductsTable";
 import ProductDialog from "../components/ProductDialog";
 
@@ -8,7 +8,8 @@ function Products() {
 
     const [productos, setProductos] = useState([]);
     const [open, setOpen] = useState(false);
-        useEffect(() => {
+
+    useEffect(() => {
 
         cargarProductos();
 
@@ -21,6 +22,26 @@ function Products() {
         console.log(datos);
 
         setProductos(datos);
+
+    }
+
+    async function guardarProducto(producto) {
+
+        try {
+
+            await crearProducto(producto);
+
+            await cargarProductos();
+
+            setOpen(false);
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Error al crear el producto");
+
+        }
 
     }
 
@@ -58,11 +79,8 @@ function Products() {
 
             <ProductDialog
                 open={open}
-                onClose={() => {
-                    setOpen(false);
-                    cargarProductos();
-                }}
-                onProductCreated={cargarProductos}
+                onClose={() => setOpen(false)}
+                onSave={guardarProducto}
             />
 
         </div>

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { crearProducto } from "../services/product.service";
 import {
     Dialog,
     DialogTitle,
@@ -13,7 +12,7 @@ import {
     MenuItem
 } from "@mui/material";
 
-function ProductDialog({ open, onClose, onProductCreated }) {
+function ProductDialog({ open, onClose, onSave }) {
 
     const [producto, setProducto] = useState({
         nombre: "",
@@ -36,31 +35,11 @@ function ProductDialog({ open, onClose, onProductCreated }) {
         }); 
 
     }
-    async function handleGuardar() {
+    function handleGuardar() {
 
-            try {
+        onSave(producto);
 
-                const respuesta = await crearProducto(producto);
-
-                console.log("Producto creado:", respuesta);
-
-                if (typeof onProductCreated === "function") {
-                    onProductCreated();
-                }
-
-                onClose();
-
-            } catch (error) {
-
-                console.error(error);
-
-                alert("Error al crear el producto");
-
-            }
-
-        } 
-        
-    console.log("onProductCreated:", onProductCreated);
+    }
 
     return (
 
