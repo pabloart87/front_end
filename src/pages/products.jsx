@@ -1,14 +1,17 @@
 import { Typography, Button, Box } from "@mui/material";
 import { useEffect, useState } from "react";
-import {obtenerProductos, crearProducto, actualizarProducto} from "../services/product.service";
+import {obtenerProductos, crearProducto, actualizarProducto, eliminarProducto} from "../services/product.service";
 import ProductsTable from "../components/ProductsTable";
 import ProductDialog from "../components/ProductDialog";
+import DeleteProductDialog from "../components/DeleteProductDialog";
 
 function Products() {
 
     const [productos, setProductos] = useState([]);
     const [open, setOpen] = useState(false);
     const [productoSeleccionado, setProductoSeleccionado] = useState(null);
+    const [openDelete, setOpenDelete] = useState(false);
+    const [productoEliminar, setProductoEliminar] = useState(null);
 
     useEffect(() => {
 
@@ -66,6 +69,24 @@ function Products() {
 
     }
 
+    async function eliminarProductoPorId(id) {
+
+        try {
+
+            await eliminarProducto(id);
+
+            await cargarProductos();
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Error al eliminar el producto");
+
+        }
+
+    }    
+
     return (
 
         <div>
@@ -99,14 +120,51 @@ function Products() {
 
             <ProductsTable
                 productos={productos}
-                onEdit={editarProducto}
+                onEdit={(producto) => {
+
+                    setProductoSeleccionado(producto);
+
+                    setOpen(true);
+
+                }}
+                onDelete={(producto) => {
+
+                    setProductoEliminar(producto);
+
+                    setOpenDelete(true);
+
+                }}
             />
 
             <ProductDialog
                 open={open}
-                onClose={() => setOpen(false)}
+                onClose={() => {
+                    setOpen(false);
+                    cargarProductos();
+                }}
                 onSave={guardarProducto}
                 productoEditar={productoSeleccionado}
+            />
+
+            <DeleteProductDialog
+                open={openDelete}
+                producto={productoEliminar}
+                onClose={() => {
+
+                    setOpenDelete(false);
+
+                    setProductoEliminar(null);
+
+                }}
+                onConfirm={async () => {
+
+                    await eliminarProductoPorId(productoEliminar.id);
+
+                    setOpenDelete(false);
+
+                    setProductoEliminar(null);
+
+                }}
             />
 
         </div>

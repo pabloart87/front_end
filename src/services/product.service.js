@@ -57,3 +57,19 @@ export async function actualizarProducto(id, producto) {
     return await respuesta.json();
 
 }
+
+export async function eliminarProducto(id) {
+
+    const respuesta = await fetch(`${URL}/${id}`, {
+
+        method: "DELETE",
+
+        headers: {
+            Authorization: `Bearer ${obtenerToken()}`
+        }
+
+    });
+
+    return await respuesta.json();
+
+}
