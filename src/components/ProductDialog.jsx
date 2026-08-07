@@ -9,12 +9,20 @@ import {
     FormControl,
     InputLabel,
     Select,
-    MenuItem
+    MenuItem,
+    FormHelperText
 } from "@mui/material";
+import { CATEGORIAS } from "../constants/categorias";
 
 function ProductDialog({ open, onClose, onSave, productoEditar }){
 
     const [producto, setProducto] = useState({
+        nombre: "",
+        categoria: "",
+        precio: ""
+    });
+
+    const [errores, setErrores] = useState({
         nombre: "",
         categoria: "",
         precio: ""
@@ -49,13 +57,74 @@ function ProductDialog({ open, onClose, onSave, productoEditar }){
             [event.target.name]: event.target.value
 
         });
+
         console.log({
             ...producto,
             [event.target.name]: event.target.value
+        });
+
+        setErrores({
+
+            ...errores,
+
+            [event.target.name]: ""
+
         }); 
 
     }
+
+    function validarFormulario() {
+
+        const nuevosErrores = {
+            nombre: "",
+            categoria: "",
+            precio: ""
+        };
+
+        let valido = true;
+
+        if (!producto.nombre.trim()) {
+
+            nuevosErrores.nombre = "El nombre es obligatorio";
+
+            valido = false;
+
+        }
+        if (!producto.categoria) {
+
+            nuevosErrores.categoria = "La categoría es obligatoria";
+
+            valido = false;
+
+        }
+
+        if (!producto.precio) {
+
+            nuevosErrores.precio = "El precio es obligatorio";
+
+            valido = false;
+
+        } else if (Number(producto.precio) <= 0) {
+
+            nuevosErrores.precio = "El precio debe ser mayor que cero";
+
+            valido = false;
+
+        }
+
+        setErrores(nuevosErrores);
+
+        return valido;
+
+    }    
+
     function handleGuardar() {
+
+        if (!validarFormulario()) {
+
+            return;
+
+        }
 
         onSave(producto);
 
@@ -80,11 +149,14 @@ function ProductDialog({ open, onClose, onSave, productoEditar }){
                     name="nombre"
                     value={producto.nombre}
                     onChange={handleChange}
+                    error={!!errores.nombre}
+                    helperText={errores.nombre}
                 />
 
                 <FormControl
                     fullWidth
                     margin="normal"
+                    error={!!errores.categoria}
                 >
 
                     <InputLabel>
@@ -100,43 +172,26 @@ function ProductDialog({ open, onClose, onSave, productoEditar }){
                         onChange={handleChange}
                     >
 
-                        <MenuItem value="frutas">
+                    {CATEGORIAS.map((categoria) => (
 
-                            Frutas
+                        <MenuItem
+                            key={categoria}
+                            value={categoria}
+                        >
 
-                        </MenuItem>
-
-                        <MenuItem value="verduras">
-
-                            Verduras
-
-                        </MenuItem>
-
-                        <MenuItem value="bebidas">
-
-                            Bebidas
+                            {categoria}
 
                         </MenuItem>
 
-                        <MenuItem value="lacteos">
-
-                            Lácteos
-
-                        </MenuItem>
-
-                        <MenuItem value="limpieza">
-
-                            Limpieza
-
-                        </MenuItem>
-
-                        <MenuItem value="otros">
-
-                            Otros
-
-                        </MenuItem>
+                    ))}
 
                     </Select>
+
+                    <FormHelperText>
+
+                        {errores.categoria}
+
+                    </FormHelperText>
 
                 </FormControl>
 
@@ -148,6 +203,8 @@ function ProductDialog({ open, onClose, onSave, productoEditar }){
                     name="precio"
                     value={producto.precio}
                     onChange={handleChange}
+                    error={!!errores.precio}
+                    helperText={errores.precio}
                 />
 
             </DialogContent>

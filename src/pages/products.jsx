@@ -1,14 +1,32 @@
-import { Typography, Button, Box } from "@mui/material";
+import {
+    Typography,
+    Button,
+    Box,
+    TextField,
+    FormControl,
+    InputLabel,
+    Select,
+    MenuItem,
+    IconButton,
+    Tooltip
+} from "@mui/material";
 import { useEffect, useState } from "react";
 import {obtenerProductos, crearProducto, actualizarProducto, eliminarProducto} from "../services/product.service";
 import ProductsTable from "../components/ProductsTable";
 import ProductDialog from "../components/ProductDialog";
 import DeleteProductDialog from "../components/DeleteProductDialog";
 import SnackbarMessage from "../components/SnackbarMessage";
+import { CATEGORIAS } from "../constants/categorias";
+import RestartAltIcon from "@mui/icons-material/RestartAlt";
+import AddIcon from "@mui/icons-material/Add";
+import SearchIcon from "@mui/icons-material/Search";
+import InputAdornment from "@mui/material/InputAdornment";
 
 function Products() {
 
     const [productos, setProductos] = useState([]);
+    const [busqueda, setBusqueda] = useState("");
+    const [categoriaFiltro, setCategoriaFiltro] = useState("Todas");
     const [open, setOpen] = useState(false);
     const [productoSeleccionado, setProductoSeleccionado] = useState(null);
     const [openDelete, setOpenDelete] = useState(false);
@@ -28,8 +46,6 @@ function Products() {
     async function cargarProductos() {
 
         const datos = await obtenerProductos();
-
-        console.log(datos);
 
         setProductos(datos);
 
@@ -79,8 +95,6 @@ function Products() {
 
     function editarProducto(producto) {
 
-        console.log(producto);
-
         setProductoSeleccionado(producto);
 
         setOpen(true);
@@ -115,6 +129,20 @@ function Products() {
 
     }    
 
+    const productosFiltrados = productos.filter((producto) => {
+
+        const coincideNombre = producto.nombre
+            .toLowerCase()
+            .includes(busqueda.toLowerCase());
+
+        const coincideCategoria =
+            categoriaFiltro === "Todas" ||
+            producto.categoria === categoriaFiltro;
+
+        return coincideNombre && coincideCategoria;
+
+    });
+
     return (
 
         <div>
@@ -128,14 +156,19 @@ function Products() {
                 }}
             >
 
-                <Typography variant="h4">
-
+                <Typography
+                    variant="h4"
+                    fontWeight="bold"
+                >
                     Productos
-
                 </Typography>
 
                 <Button
+                    sx={{
+                        borderRadius: 2
+                    }}
                     variant="contained"
+                    startIcon={<AddIcon />}
                     onClick={() => {
                         setProductoSeleccionado(null);
                         setOpen(true);
@@ -146,8 +179,90 @@ function Products() {
 
             </Box>
 
+            <Box
+                sx={{
+                    display: "flex",
+                    gap: 2,
+                    mb: 3,
+                    alignItems: "center"
+                }}
+            >
+
+                <TextField
+                    fullWidth
+                    label="Buscar producto"
+                    placeholder="Buscar por nombre..."
+                    value={busqueda}
+                    onChange={(e) => setBusqueda(e.target.value)}
+                    slotProps={{
+                        input: {
+                            startAdornment: (
+                                <InputAdornment position="start">
+                                    <SearchIcon />
+                                </InputAdornment>
+                            ),
+                        },
+                    }}
+                />
+
+                <FormControl sx={{ minWidth: 220 }}>
+
+                    <InputLabel>
+
+                        Categoría
+
+                    </InputLabel>
+
+                    <Select
+                        value={categoriaFiltro}
+                        label="Categoría"
+                        onChange={(e) => setCategoriaFiltro(e.target.value)}
+                    >
+
+                        <MenuItem value="Todas">
+
+                            Todas
+
+                        </MenuItem>
+
+                        {CATEGORIAS.map((categoria) => (
+
+                            <MenuItem
+                                key={categoria}
+                                value={categoria}
+                            >
+
+                                {categoria}
+
+                            </MenuItem>
+
+                        ))}
+
+                    </Select>
+
+                </FormControl>
+
+                <Tooltip title="Limpiar filtros">
+
+                    <IconButton
+                        sx={{ ml: 1 }}
+                        color="primary"
+                        onClick={() => {
+                            setBusqueda("");
+                            setCategoriaFiltro("Todas");
+                        }}
+                    >
+
+                        <RestartAltIcon />
+
+                    </IconButton>
+
+                </Tooltip>
+
+            </Box>
+
             <ProductsTable
-                productos={productos}
+                productos={productosFiltrados}
                 onEdit={(producto) => {
 
                     setProductoSeleccionado(producto);

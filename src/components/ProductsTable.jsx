@@ -3,6 +3,32 @@ import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { Box, IconButton, Chip } from "@mui/material";
 
+function obtenerColorCategoria(categoria) {
+
+    switch (categoria) {
+
+        case "Frutas":
+            return "success";
+
+        case "Verduras":
+            return "success";
+
+        case "Bebidas":
+            return "primary";
+
+        case "Lácteos":
+            return "secondary";
+
+        case "Limpieza":
+            return "warning";
+
+        default:
+            return "default";
+
+    }
+
+}
+
 function ProductsTable({ productos, onEdit, onDelete }) {
 
     const columns = [
@@ -20,8 +46,8 @@ function ProductsTable({ productos, onEdit, onDelete }) {
 
                 <Chip
                     label={params.value}
-                    color="primary"
-                    variant="outlined"
+                    color={obtenerColorCategoria(params.value)}
+                    variant="filled"
                     size="small"
                 />
 
@@ -67,17 +93,44 @@ function ProductsTable({ productos, onEdit, onDelete }) {
     ];
 
     return (
-        <Box sx={{ height: 450, width: "100%" }}>
+        <Box sx={{ width: "100%" }}>
             <DataGrid
+                autoHeight
                 rows={productos}
                 columns={columns}
                 getRowId={(row) => row.id}
-                pageSizeOptions={[5, 10]}
+                pageSizeOptions={[10, 20, 50]}
                 initialState={{
                     pagination: {
                         paginationModel: {
-                            pageSize: 5,
+                            pageSize: 10,
                         },
+                    },
+                }}
+
+                localeText={{
+                    MuiTablePagination: {
+                        labelRowsPerPage: "Filas por página:",
+                        labelDisplayedRows: ({ from, to, count }) =>
+                            `${from}-${to} de ${count}`,
+                    },
+                }}
+
+                sx={{
+                    borderRadius: 2,
+
+                    "& .MuiDataGrid-columnHeaders": {
+                        backgroundColor: "#f5f5f5",
+                        fontWeight: "bold",
+                        fontSize: "0.95rem",
+                    },
+
+                    "& .MuiDataGrid-cell": {
+                        alignItems: "center",
+                    },
+
+                    "& .MuiDataGrid-row:hover": {
+                        backgroundColor: "#f8f9fa",
                     },
                 }}
             />
