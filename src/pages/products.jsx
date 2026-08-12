@@ -21,6 +21,12 @@ import RestartAltIcon from "@mui/icons-material/RestartAlt";
 import AddIcon from "@mui/icons-material/Add";
 import SearchIcon from "@mui/icons-material/Search";
 import InputAdornment from "@mui/material/InputAdornment";
+import { useAuth } from "../context/AuthContext";
+import {
+    puedeCrearProducto,
+    puedeEditarProducto,
+    puedeEliminarProducto
+} from "../utils/permisos";
 
 function Products() {
 
@@ -36,7 +42,11 @@ function Products() {
         severity: "success",
         message: ""
     });
-
+    const { usuario } = useAuth();
+    const puedeCrear = puedeCrearProducto(usuario?.rol);
+    const puedeEditar = puedeEditarProducto(usuario?.rol);
+    const puedeEliminar = puedeEliminarProducto(usuario?.rol);
+    
     useEffect(() => {
 
         cargarProductos();
@@ -79,15 +89,15 @@ function Products() {
                     : "Producto creado correctamente"
             });
 
-        } catch (error) {
+        }catch (error) {
 
-            console.error(error);
+                console.error(error);
 
-            setSnackbar({
-                open: true,
-                severity: "error",
-                message: "Error al guardar el producto"
-            });
+                setSnackbar({
+                    open: true,
+                    severity: "error",
+                    message: error.message || "Error al guardar el producto"
+                });
 
         }
 
@@ -122,12 +132,12 @@ function Products() {
             setSnackbar({
                 open: true,
                 severity: "error",
-                message: "Error al eliminar el producto"
+                message: error.message || "Error al eliminar el producto"
             });
 
         }
 
-    }    
+    }
 
     const productosFiltrados = productos.filter((producto) => {
 
@@ -163,19 +173,23 @@ function Products() {
                     Productos
                 </Typography>
 
-                <Button
-                    sx={{
-                        borderRadius: 2
-                    }}
-                    variant="contained"
-                    startIcon={<AddIcon />}
-                    onClick={() => {
-                        setProductoSeleccionado(null);
-                        setOpen(true);
-                    }}
-                >
-                    Nuevo Producto
-                </Button>
+                {puedeCrear && (
+
+                    <Button
+                        sx={{
+                            borderRadius: 2
+                        }}
+                        variant="contained"
+                        startIcon={<AddIcon />}
+                        onClick={() => {
+                            setProductoSeleccionado(null);
+                            setOpen(true);
+                        }}
+                    >
+                        Nuevo Producto
+                    </Button>
+
+                )}
 
             </Box>
 
@@ -263,6 +277,11 @@ function Products() {
 
             <ProductsTable
                 productos={productosFiltrados}
+
+                puedeEditar={puedeEditar}
+
+                puedeEliminar={puedeEliminar}
+
                 onEdit={(producto) => {
 
                     setProductoSeleccionado(producto);
@@ -270,6 +289,7 @@ function Products() {
                     setOpen(true);
 
                 }}
+
                 onDelete={(producto) => {
 
                     setProductoEliminar(producto);

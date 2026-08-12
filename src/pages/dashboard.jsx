@@ -7,8 +7,13 @@ import {
     Box
 } from "@mui/material";
 
+import { useAuth } from "../context/AuthContext";
+
 function Dashboard() {
+
     const navigate = useNavigate();
+
+    const { usuario, cargando } = useAuth();
 
     return (
 
@@ -30,12 +35,24 @@ function Dashboard() {
                     Gestión de Productos
                 </Typography>
 
+
                 <Typography
                     variant="h6"
-                    sx={{ mb: 4 }}
+                    sx={{ mb: 2 }}
                 >
                     Bienvenido al sistema
                 </Typography>
+
+
+                <Typography
+                    variant="body1"
+                    sx={{ mb: 4 }}
+                >
+                    Usuario: <strong>{usuario?.nombre}</strong>
+                    {" — "}
+                    Rol: <strong>{usuario?.rol}</strong>
+                </Typography>
+
 
                 <Box
                     sx={{
@@ -52,23 +69,19 @@ function Dashboard() {
                         Productos
                     </Button>
 
+
                     <Button
                         variant="outlined"
+                        onClick={() => navigate("/usuarios")}
                     >
                         Usuarios
                     </Button>
+
 
                     <Button
                         variant="outlined"
                     >
                         Configuración
-                    </Button>
-
-                    <Button
-                        color="error"
-                        variant="contained"
-                    >
-                        Cerrar sesión
                     </Button>
 
                 </Box>
@@ -78,7 +91,6 @@ function Dashboard() {
         </Container>
 
     );
-
 }
 
 export default Dashboard;

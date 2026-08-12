@@ -1,8 +1,18 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import {
+    BrowserRouter,
+    Routes,
+    Route
+} from "react-router-dom";
+
 import ProtectedRoute from "../components/ProtectedRoute";
+
+import MainLayout from "../layouts/MainLayout";
+
 import Login from "../pages/Login";
 import Dashboard from "../pages/Dashboard";
 import Products from "../pages/Products";
+import Users from "../pages/Users";
+
 
 function AppRouter() {
 
@@ -16,22 +26,38 @@ function AppRouter() {
                     path="/"
                     element={<Login />}
                 />
+
                 <Route
-                    path="/dashboard"
+                    path="/login"
+                    element={<Login />}
+                />
+
+
+                <Route
                     element={
                         <ProtectedRoute>
-                            <Dashboard />
+                            <MainLayout />
                         </ProtectedRoute>
                     }
-                />
-                <Route
-                    path="/productos"
-                    element={
-                        <ProtectedRoute>
-                            <Products />
-                        </ProtectedRoute>
-                    }
-                />
+                >
+
+                    <Route
+                        path="/dashboard"
+                        element={<Dashboard />}
+                    />
+
+                    <Route
+                        path="/productos"
+                        element={<Products />}
+                    />
+
+                    <Route
+                        path="/usuarios"
+                        element={<Users />}
+                    />
+
+                </Route>
+
             </Routes>
 
         </BrowserRouter>
@@ -39,5 +65,6 @@ function AppRouter() {
     );
 
 }
+
 
 export default AppRouter;

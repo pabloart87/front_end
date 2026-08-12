@@ -29,7 +29,13 @@ function obtenerColorCategoria(categoria) {
 
 }
 
-function ProductsTable({ productos, onEdit, onDelete }) {
+function ProductsTable({
+    productos,
+    onEdit,
+    onDelete,
+    puedeEditar,
+    puedeEliminar
+}) {
 
     const columns = [
         {
@@ -65,31 +71,46 @@ function ProductsTable({ productos, onEdit, onDelete }) {
             }
 
         },
-        {
-            field: "acciones",
-            headerName: "Acciones",
-            flex: 1,
-            sortable: false,
-            filterable: false,
 
-            renderCell: (params) => (
-                <>
-                    <IconButton
-                        color="primary"
-                        onClick={() => onEdit(params.row)}
-                    >
-                        <EditIcon />
-                    </IconButton>
+        ...(puedeEditar || puedeEliminar
+            ? [
+                {
+                    field: "acciones",
+                    headerName: "Acciones",
+                    flex: 1,
+                    sortable: false,
+                    filterable: false,
 
-                    <IconButton
-                        color="error"
-                        onClick={() => onDelete(params.row)}
-                    >
-                        <DeleteIcon />
-                    </IconButton>
-                </>
-            )
-        }
+                    renderCell: (params) => (
+                        <>
+
+                            {puedeEditar && (
+
+                                <IconButton
+                                    color="primary"
+                                    onClick={() => onEdit(params.row)}
+                                >
+                                    <EditIcon />
+                                </IconButton>
+
+                            )}
+
+                            {puedeEliminar && (
+
+                                <IconButton
+                                    color="error"
+                                    onClick={() => onDelete(params.row)}
+                                >
+                                    <DeleteIcon />
+                                </IconButton>
+
+                            )}
+
+                        </>
+                    )
+                }
+            ]
+            : [])
     ];
 
     return (
