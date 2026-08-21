@@ -1,4 +1,6 @@
 import { Outlet } from "react-router-dom";
+import { Box, Container } from "@mui/material";
+
 import Header from "../components/Header";
 import { useInactivityLogout } from "../hooks/useInactivityLogout";
 
@@ -10,21 +12,34 @@ function MainLayout() {
 
     return (
 
-        <>
+        <Box
+            sx={{
+                minHeight: "100vh",
+                backgroundColor: "#f5f7fa"
+            }}
+        >
 
             <Header />
 
-            <main
-                style={{
-                    padding: "24px"
+
+            <Box
+                component="main"
+                sx={{
+                    py: 4
                 }}
             >
 
-                <Outlet />
+                <Container
+                    maxWidth="xl"
+                >
 
-            </main>
+                    <Outlet />
 
-        </>
+                </Container>
+
+            </Box>
+
+        </Box>
 
     );
 

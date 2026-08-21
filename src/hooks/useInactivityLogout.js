@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { logout } from "../services/auth.service";
 
-const TIEMPO_INACTIVIDAD = 15 * 60 * 1000; // 15 minutos
+const TIEMPO_INACTIVIDAD =  15 * 60 * 1000; // 15 minutos
 
 export function useInactivityLogout() {
 
@@ -45,14 +45,19 @@ export function useInactivityLogout() {
 
                     await logout();
 
-                    navigate("/login");
-
                 } catch (error) {
 
-                    console.error(
-                        "❌ Error cerrando sesión por inactividad:",
+                    console.warn(
+                        "⚠️ Firebase no pudo cerrar la persistencia local:",
                         error
                     );
+
+                } finally {
+
+                    // Volvemos a la pantalla de login.
+                    // En nuestro router, el login está en "/".
+
+                    navigate("/");
 
                 }
 

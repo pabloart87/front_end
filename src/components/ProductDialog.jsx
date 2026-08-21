@@ -58,11 +58,6 @@ function ProductDialog({ open, onClose, onSave, productoEditar }){
 
         });
 
-        console.log({
-            ...producto,
-            [event.target.name]: event.target.value
-        });
-
         setErrores({
 
             ...errores,

@@ -1,8 +1,4 @@
-import {
-    BrowserRouter,
-    Routes,
-    Route
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import ProtectedRoute from "../components/ProtectedRoute";
 
@@ -22,16 +18,15 @@ function AppRouter() {
 
             <Routes>
 
+                {/* LOGIN */}
+
                 <Route
                     path="/"
                     element={<Login />}
                 />
 
-                <Route
-                    path="/login"
-                    element={<Login />}
-                />
 
+                {/* ZONA PROTEGIDA */}
 
                 <Route
                     element={
@@ -46,10 +41,12 @@ function AppRouter() {
                         element={<Dashboard />}
                     />
 
+
                     <Route
                         path="/productos"
                         element={<Products />}
                     />
+
 
                     <Route
                         path="/usuarios"

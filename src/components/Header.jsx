@@ -58,7 +58,7 @@ function Header() {
 
             cerrarMenu();
 
-            navigate("/login");
+            navigate("/");
 
         } catch (error) {
 
@@ -120,8 +120,8 @@ function Header() {
     return (
 
         <AppBar
-            position="static"
-            elevation={2}
+            position="sticky"
+            elevation={3}
         >
 
             <Toolbar>
