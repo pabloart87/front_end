@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import { Box, Container } from "@mui/material";
+import { Box } from "@mui/material";
 
 import Header from "../components/Header";
 import { useInactivityLogout } from "../hooks/useInactivityLogout";
@@ -25,17 +25,12 @@ function MainLayout() {
             <Box
                 component="main"
                 sx={{
-                    py: 4
+                    py: 4,
+                    width: "100%"
                 }}
             >
 
-                <Container
-                    maxWidth="xl"
-                >
-
-                    <Outlet />
-
-                </Container>
+                <Outlet />
 
             </Box>
 

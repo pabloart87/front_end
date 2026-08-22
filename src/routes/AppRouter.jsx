@@ -8,6 +8,7 @@ import Login from "../pages/Login";
 import Dashboard from "../pages/Dashboard";
 import Products from "../pages/Products";
 import Users from "../pages/Users";
+import Auditoria from "../pages/Auditoria";
 
 
 function AppRouter() {
@@ -52,6 +53,11 @@ function AppRouter() {
                         path="/usuarios"
                         element={<Users />}
                     />
+                    
+                    <Route
+                        path="/auditoria"
+                        element={<Auditoria />}
+                    />    
 
                 </Route>
 

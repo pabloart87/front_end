@@ -17,6 +17,7 @@ import PeopleIcon from "@mui/icons-material/People";
 import PersonIcon from "@mui/icons-material/Person";
 import SettingsIcon from "@mui/icons-material/Settings";
 import LogoutIcon from "@mui/icons-material/Logout";
+import AssessmentIcon from "@mui/icons-material/Assessment";
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -185,6 +186,18 @@ function Header() {
                             onClick={() => navigate("/usuarios")}
                         >
                             Usuarios
+                        </Button>
+
+                    )}
+
+                    {usuario?.rol === "admin" && (
+
+                        <Button
+                            color="inherit"
+                            startIcon={<AssessmentIcon />}
+                            onClick={() => navigate("/auditoria")}
+                        >
+                            Auditoría
                         </Button>
 
                     )}
