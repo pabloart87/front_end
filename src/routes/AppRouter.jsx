@@ -5,8 +5,8 @@ import ProtectedRoute from "../components/ProtectedRoute";
 import MainLayout from "../layouts/MainLayout";
 
 import Login from "../pages/Login";
-import Dashboard from "../pages/Dashboard";
-import Products from "../pages/Products";
+import Dashboard from "../pages/dashboard";
+import Products from "../pages/products";
 import Users from "../pages/Users";
 import Auditoria from "../pages/Auditoria";
 
